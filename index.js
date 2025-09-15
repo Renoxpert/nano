@@ -1,3 +1,4 @@
+
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import ReactDOM from 'react-dom/client';
 import { GoogleGenAI, Modality } from "@google/genai";
@@ -969,11 +970,20 @@ const OptionsSelector = ({ options, setOptions, disabled, activeTab, images }) =
     const imageAspectRatios = ['1:1', '16:9', '9:16', '4:3', '3:4'];
     const videoAspectRatios = ['16:9', '9:16'];
     const aspectRatios = activeTab === 'image' ? imageAspectRatios : videoAspectRatios;
-    const videoModels = ['veo-2.0-generate-001'];
-    const imageModels = ['imagen-4.0-generate-001', 'gemini-2.5-flash-image-preview'];
+    const videoModels = ['veo-2.0-generate-001', 'veo-2.0-hd-generate-001', 'veo-2.0-fast-generate-001'];
+    const imageModels = ['imagen-4.0-generate-001', 'imagen-3.0-generate-001', 'imagen-4.0-photorealistic-generate-001', 'gemini-2.5-flash-image-preview'];
     const resolutions = ['720p', '1080p'];
-    const videoModelNames = { 'veo-2.0-generate-001': 'Veo 2.0' };
-    const imageModelNames = { 'imagen-4.0-generate-001': 'Imagen 4.0', 'gemini-2.5-flash-image-preview': 'Nano Banana (Editing)' };
+    const videoModelNames = { 
+        'veo-2.0-generate-001': 'Veo 2.0 (Standard)',
+        'veo-2.0-hd-generate-001': 'Veo 2.0 (HD)',
+        'veo-2.0-fast-generate-001': 'Veo 2.0 (Fast)',
+    };
+    const imageModelNames = { 
+        'imagen-4.0-generate-001': 'Imagen 4.0',
+        'imagen-3.0-generate-001': 'Imagen 3.0',
+        'imagen-4.0-photorealistic-generate-001': 'Imagen 4.0 (Photo)',
+        'gemini-2.5-flash-image-preview': 'Nano Banana (Editing)',
+    };
     const handleOptionChange = (key, value) => {
         setOptions({ ...options, [key]: value });
     };
